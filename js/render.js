@@ -76,14 +76,17 @@ export function renderReceiptModal(receipt) {
         <div class="rcpt-section">
           <div class="rcpt-sec-title">*** ${label} PRINTER ***</div>
           ${items
-            .map(
-              (it) => `
+            .map((it) => {
+              if (it.itemId === "course_div" || it.isDivider) {
+                return `<div class="rcpt-course-sep">--------- NEXT COURSE ---------</div>`;
+              }
+              return `
               <div class="rcpt-k-item">
                 <div>1  ${it.name}</div>
                 ${(it.modifiers || []).map((m) => `<div class="rcpt-k-mod">   &gt;&gt; ${m}</div>`).join("")}
               </div>
-            `
-            )
+            `;
+            })
             .join("")}
         </div>
       `;
@@ -141,15 +144,18 @@ export function renderReceiptModal(receipt) {
 
         <div class="rcpt-items-list">
           ${receipt.items
-            .map(
-              (it) => `
+            .map((it) => {
+              if (it.itemId === "course_div" || it.isDivider) {
+                return `<div class="rcpt-row rcpt-course-bill"><span>----------------</span><span>0.00</span></div>`;
+              }
+              return `
               <div class="rcpt-row">
                 <span>1 ${it.name}</span>
                 <span>${formatMoney(it.price)}</span>
               </div>
               ${(it.modifiers || []).map((m) => `<div class="rcpt-mod-line">   ${m}</div>`).join("")}
-            `
-            )
+            `;
+            })
             .join("")}
         </div>
 

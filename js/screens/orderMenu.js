@@ -52,12 +52,13 @@ function renderCheckWindow(table, check, selectedItemUid) {
           .map((it) => {
             const isSelected = it.uid === selectedItemUid;
             const sentCls = it.sent ? "item-sent" : "item-unsent";
+            const dividerCls = it.itemId === "course_div" || it.isDivider ? "item-course-divider" : "";
             const modsHtml = (it.modifiers || [])
               .map((m) => `<div class="chk-item-mod">${m}</div>`)
               .join("");
 
             return `
-              <div class="chk-item-block ${sentCls} ${isSelected ? "item-selected" : ""}" data-action="select-item" data-uid="${it.uid}">
+              <div class="chk-item-block ${sentCls} ${dividerCls} ${isSelected ? "item-selected" : ""}" data-action="select-item" data-uid="${it.uid}">
                 <div class="chk-item-row">
                   <span class="chk-item-name">${it.name}</span>
                   <span class="chk-item-price">${formatMoney(it.price)}</span>
@@ -131,19 +132,22 @@ export function renderMenuScreen(state) {
     .map((item) => {
       const cnt = countMap[item.id] || 0;
       const isRecentlyOrdered = check.items.length > 0 && check.items[check.items.length - 1].itemId === item.id;
+      const isDivider = item.isDivider || item.id === "course_div";
       return `
         <button
-          class="menu-item-btn ${isRecentlyOrdered ? "just-ordered" : ""}"
+          class="menu-item-btn ${isRecentlyOrdered ? "just-ordered" : ""} ${isDivider ? "menu-divider-btn" : ""}"
           data-action="add-menu-item"
           data-itemid="${item.id}"
         >
           ${cnt > 0 ? `<span class="item-count-badge">${cnt}</span>` : ""}
           <span class="menu-item-name">${item.name}</span>
-          <span class="menu-item-price-tag">${item.price > 0 ? (item.price / 1000).toFixed(0) + "k" : "0"}</span>
+          <span class="menu-item-price-tag">${item.subLabel ? item.subLabel : item.price > 0 ? (item.price / 1000).toFixed(0) + "k" : "0"}</span>
         </button>
       `;
     })
     .join("");
+
+  const courseDivCount = countMap["course_div"] || 0;
 
   const quantityModal = state.showQuantityModal
     ? `
@@ -210,7 +214,19 @@ export function renderMenuScreen(state) {
           <div class="menu-items-grid">
             ${itemButtonsHtml}
           </div>
-          <div class="menu-brand-watermark">S&amp;W DINING Menu</div>
+          <div class="menu-items-footer-row">
+            <div class="menu-brand-watermark">S&amp;W DINING Menu</div>
+            <button
+              class="menu-item-btn menu-divider-btn menu-pinned-divider"
+              data-action="add-menu-item"
+              data-itemid="course_div"
+              title="Chia Course (Fine Dining Course Divider)"
+            >
+              ${courseDivCount > 0 ? `<span class="item-count-badge">${courseDivCount}</span>` : ""}
+              <span class="menu-item-name">----------------</span>
+              <span class="menu-item-price-tag">CHIA COURSE</span>
+            </button>
+          </div>
         </div>
       </div>
 

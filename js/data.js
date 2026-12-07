@@ -93,6 +93,7 @@ export const MENU_CATEGORIES = [
 // Menu Items in Vietnamese WITHOUT diacritics (TIENG VIET KHONG DAU)
 export const MENU_ITEMS = {
   SERVICES: [
+    { id: "course_div", name: "----------------", price: 0, station: "KITCHEN", isDivider: true, subLabel: "CHIA COURSE" },
     { id: "sv1", name: "PHI NUOC LOC", price: 25000, station: "BAR" },
     { id: "sv2", name: "BANH MY BO", price: 35000, station: "KITCHEN" },
     { id: "sv3", name: "BANH MY LON", price: 65000, station: "KITCHEN" },

@@ -1563,12 +1563,54 @@ button:active {
   color: #facc15;
 }
 
+.menu-items-footer-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+}
+
 .menu-brand-watermark {
+  flex: 1;
   text-align: center;
   font-size: 12px;
   font-weight: 800;
   color: #0b1a36;
-  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.menu-pinned-divider {
+  width: calc(25% - 6px);
+  min-width: 128px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+.menu-divider-btn .menu-item-name {
+  letter-spacing: 0.5px;
+  font-weight: 900;
+}
+
+.item-course-divider {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  opacity: 0.9;
+}
+
+.rcpt-course-sep {
+  text-align: center;
+  font-weight: 900;
+  color: #b45309;
+  border-top: 1px dashed #b45309;
+  border-bottom: 1px dashed #b45309;
+  padding: 2px 0;
+  margin: 6px 0;
+  font-size: 11.5px;
+}
+
+.rcpt-course-bill {
+  color: #64748b;
 }
 
 .menu-bottom-bar {

@@ -504,6 +504,7 @@ function handleAction(action, target) {
       name: itemDef.name,
       price: itemDef.price,
       station: itemDef.station,
+      isDivider: Boolean(itemDef.isDivider),
       sent: false,
       modifiers: [],
     };
@@ -847,7 +848,9 @@ function handleAction(action, target) {
   }
   if (action === "split-by-seat") {
     if (!state.splitDraft) return;
-    const allItems = state.splitDraft.checks.flatMap((c) => c.items);
+    const allItems = state.splitDraft.checks
+      .flatMap((c) => c.items)
+      .filter((it) => it.itemId !== "course_div" && !it.isDivider);
     const seatBuckets = { 1: [], 2: [], 3: [] };
     allItems.forEach((it) => {
       const seatMod = (it.modifiers || []).find((m) => m.startsWith("SEAT "));

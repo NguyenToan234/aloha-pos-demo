@@ -220,12 +220,15 @@ function buildSampleTable12(sent = true) {
     { itemId: "st7", name: "TOM CHIEN CAY", price: 195000, station: "KITCHEN", modifiers: ["SEAT 1"] },
     { itemId: "st6", name: "GAN NGONG AP CHAO", price: 320000, station: "KITCHEN", modifiers: ["SEAT 2"] },
     { itemId: "st4", name: "BO SONG TARTARE", price: 220000, station: "KITCHEN", modifiers: ["SEAT 3"] },
+    { itemId: "course_div", name: "----------------", price: 0, station: "KITCHEN", isDivider: true, modifiers: [] },
     { itemId: "ss3", name: "SUP HANH TAY", price: 135000, station: "KITCHEN", modifiers: ["SEAT 1"] },
     { itemId: "ss5", name: "SALAD CAESAR", price: 160000, station: "KITCHEN", modifiers: ["SEAT 2"] },
     { itemId: "ss8", name: "SALAD WOLENSKY", price: 180000, station: "KITCHEN", modifiers: ["SEAT 3"] },
+    { itemId: "course_div", name: "----------------", price: 0, station: "KITCHEN", isDivider: true, modifiers: [] },
     { itemId: "fc1", name: "TOM HUM & CA TUYET", price: 680000, station: "KITCHEN", modifiers: ["M. WELL", "SEAT 1"] },
     { itemId: "da1", name: "BO TOMAHAWK", price: 1850000, station: "KITCHEN", modifiers: ["WELL DONE", "SEAT 2"] },
     { itemId: "sk1", name: "THAN NOI ROSSINI", price: 980000, station: "KITCHEN", modifiers: ["WELL DONE", "SEAT 3"] },
+    { itemId: "course_div", name: "----------------", price: 0, station: "KITCHEN", isDivider: true, modifiers: [] },
   ];
   check1.items = sampleItems.map((it) => ({
     uid: genId("itm"),
